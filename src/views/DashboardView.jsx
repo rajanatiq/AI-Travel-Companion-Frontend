@@ -5,25 +5,7 @@ import {
   Calendar, DollarSign, Compass, MapPin, Trash2, Search, Plane, Clock
 } from 'lucide-react';
 
-const DEST_PHOTOS = {
-  tokyo: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=800&q=80',
-  japan: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&q=80',
-  paris: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80',
-  france: 'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=800&q=80',
-  lahore: 'https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?w=800&q=80',
-  pakistan: 'https://images.unsplash.com/photo-1596178065887-1198b6148b2b?w=800&q=80',
-  dubai: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80',
-  istanbul: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=800&q=80',
-  bali: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80',
-};
 
-function getDestPhoto(dest) {
-  const d = (dest || '').toLowerCase();
-  for (const [key, url] of Object.entries(DEST_PHOTOS)) {
-    if (d.includes(key)) return url;
-  }
-  return 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80';
-}
 
 export function DashboardView({ onOpenPlanner, onSelectTrip, onOpenAuth }) {
   const { trips, loadingTrips, deleteTrip } = useTravel();
@@ -106,7 +88,7 @@ export function DashboardView({ onOpenPlanner, onSelectTrip, onOpenAuth }) {
 
                 <div onClick={() => onSelectTrip(trip.id)}>
                   <div style={{ height: '180px', width: '100%', position: 'relative' }}>
-                    <img src={getDestPhoto(dest)} alt={dest} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img src={trip.cover_photo || "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80"} alt={dest} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'linear-gradient(transparent, rgba(0,0,0,0.8))', padding: '20px' }}>
                       <h3 style={{ color: 'var(--text-dark)', fontSize: '1.4rem', fontWeight: 800, margin: 0, textShadow: '0 2px 4px rgba(0,0,0,0.5)' }}>{dest}</h3>
                     </div>

@@ -5,6 +5,7 @@ This is the frontend application for Wanderlust AI, built with React and Vite. I
 ## ? Features
 - **Vite & React:** Lightning-fast HMR and modern component architecture.
 - **Premium UI/UX:** Custom glassmorphic design, dynamic light/dark mode, and interactive dashboards.
+- **Dynamic City Artwork:** Trip cards and hero banners automatically load rich, real-world photography matching the exact destination city via the backend's smart image resolver (no hardcoded mock photos).
 - **Dynamic Loading States:** Beautiful spinning compass animations and engaging cycling messages during AI orchestration.
 - **Smart Currency Module:** Precise full-word boundary matching prevents incorrect locale detection, automatically showing correct exchange rates.
 - **Offline Sync:** Automatically queues expenses and trip edits when offline, and syncs them when connectivity is restored.

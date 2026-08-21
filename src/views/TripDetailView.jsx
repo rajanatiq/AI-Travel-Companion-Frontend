@@ -11,28 +11,7 @@ import {
 } from 'lucide-react';
 import { api } from '../api/client';
 
-const DEST_PHOTOS = {
-  tokyo:     'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=1200&q=85',
-  paris:     'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=85',
-  lahore:    'https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?w=1200&q=85',
-  dubai:     'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&q=85',
-  london:    'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=1200&q=85',
-  rome:      'https://images.unsplash.com/photo-1552832230-c0197dd561b5?w=1200&q=85',
-  istanbul:  'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=1200&q=85',
-  bali:      'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=85',
-  skardu:    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=85',
-  islamabad: 'https://images.unsplash.com/photo-1572949645841-19b6b95ab5d9?w=1200&q=85',
-  karachi:   'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=85',
-  faisalabad: 'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=1200&q=85',
-};
 
-function getHeroPhoto(dest) {
-  const d = (dest || '').toLowerCase();
-  for (const [k, v] of Object.entries(DEST_PHOTOS)) {
-    if (d.includes(k)) return v;
-  }
-  return 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&q=85';
-}
 
 export function TripDetailView({ onBack, onOpenBudget }) {
   const { activeTrip, selectTrip, deleteTrip, addNotification } = useTravel();
@@ -77,7 +56,7 @@ export function TripDetailView({ onBack, onOpenBudget }) {
 
   const days = activeTrip.days || [];
   const currentDayData = days[selectedDayIdx] || days[0];
-  const heroPhoto = getHeroPhoto(activeTrip.destination);
+  const heroPhoto = activeTrip?.cover_photo || "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&q=85";
 
   const handleRefresh = async () => { await selectTrip(activeTrip.id); };
 
