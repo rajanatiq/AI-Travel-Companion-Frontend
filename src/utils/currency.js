@@ -143,15 +143,17 @@ export const WORLD_CURRENCIES = {
 
 export function getCityCurrency(destination) {
   if (!destination) {
-    return { code: 'USD', symbol: '$', rate: 1.0, flag: '🌍', name: 'US Dollar' };
+    return { code: 'USD', symbol: '$', rate: 1.0, flag: 'dYO?', name: 'US Dollar' };
   }
 
   const d = destination.toLowerCase().trim();
-  for (const [key, val] of Object.entries(WORLD_CURRENCIES)) {
-    if (d.includes(key)) return val;
+  const sortedKeys = Object.keys(WORLD_CURRENCIES).sort((a, b) => b.length - a.length);
+  for (const key of sortedKeys) {
+    const regex = new RegExp('\\b' + key + '\\b', 'i');
+    if (regex.test(d)) return WORLD_CURRENCIES[key];
   }
 
-  return { code: 'USD', symbol: '$', rate: 1.0, flag: '🌍', name: 'US Dollar' };
+  return { code: 'USD', symbol: '$', rate: 1.0, flag: 'dYO?', name: 'US Dollar' };
 }
 
 export function formatDualCurrency(amountUsd, destinationOrInfo) {
@@ -182,3 +184,5 @@ export function convertUsdToLocal(amountUsd, destinationOrInfo) {
     : getCityCurrency(destinationOrInfo);
   return num * (info?.rate || 1.0);
 }
+
+

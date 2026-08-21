@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Modal } from '../common/Modal';
 import { CityAutocomplete } from '../common/CityAutocomplete';
 import { useTravel } from '../../context/TravelContext';
@@ -11,29 +11,29 @@ import { getCityCurrency, formatDualCurrency, convertUsdToLocal } from '../../ut
 import confetti from 'canvas-confetti';
 
 const POPULAR_DESTINATIONS = [
-  { city: 'Tokyo, Japan', flag: '🇯🇵', tag: 'Futuristic' },
-  { city: 'Lahore, Pakistan', flag: '🇵🇰', tag: 'Heritage' },
-  { city: 'Dubai, UAE', flag: '🇦🇪', tag: 'Luxury' },
-  { city: 'Istanbul, Turkey', flag: '🇹🇷', tag: 'Bosphorus' },
-  { city: 'Paris, France', flag: '🇫🇷', tag: 'Romance' },
-  { city: 'Rome, Italy', flag: '🇮🇹', tag: 'Ancient' },
-  { city: 'Cairo, Egypt', flag: '🇪🇬', tag: 'Pyramids' },
-  { city: 'Cape Town, South Africa', flag: '🇿🇦', tag: 'Ocean' },
-  { city: 'London, UK', flag: '🇬🇧', tag: 'Royalty' },
-  { city: 'Toronto, Canada', flag: '🇨🇦', tag: 'Skyline' },
-  { city: 'Sydney, Australia', flag: '🇦🇺', tag: 'Harbour' },
-  { city: 'Bali, Indonesia', flag: '🇮🇩', tag: 'Tropical' }
+  { city: 'Tokyo, Japan', flag: '????', tag: 'Futuristic' },
+  { city: 'Lahore, Pakistan', flag: '????', tag: 'Heritage' },
+  { city: 'Dubai, UAE', flag: '????', tag: 'Luxury' },
+  { city: 'Istanbul, Turkey', flag: '????', tag: 'Bosphorus' },
+  { city: 'Paris, France', flag: '????', tag: 'Romance' },
+  { city: 'Rome, Italy', flag: '????', tag: 'Ancient' },
+  { city: 'Cairo, Egypt', flag: '????', tag: 'Pyramids' },
+  { city: 'Cape Town, South Africa', flag: '????', tag: 'Ocean' },
+  { city: 'London, UK', flag: '????', tag: 'Royalty' },
+  { city: 'Toronto, Canada', flag: '????', tag: 'Skyline' },
+  { city: 'Sydney, Australia', flag: '????', tag: 'Harbour' },
+  { city: 'Bali, Indonesia', flag: '????', tag: 'Tropical' }
 ];
 
 const AVAILABLE_INTERESTS = [
-  { id: 'food', label: '🍲 Culinary & Street Food' },
-  { id: 'history', label: '🏛️ History & Heritage' },
-  { id: 'nature', label: '🌲 Nature & Scenic Parks' },
-  { id: 'art', label: '🎨 Art & Architecture' },
-  { id: 'adventure', label: '🧗 Adventure & Thrills' },
-  { id: 'culture', label: '🎭 Local Culture & Souks' },
-  { id: 'shopping', label: '🛍️ Bazaars & Shopping' },
-  { id: 'nightlife', label: '🍸 Nightlife & Lounges' }
+  { id: 'food', label: '?? Culinary & Street Food' },
+  { id: 'history', label: '??? History & Heritage' },
+  { id: 'nature', label: '?? Nature & Scenic Parks' },
+  { id: 'art', label: '?? Art & Architecture' },
+  { id: 'adventure', label: '?? Adventure & Thrills' },
+  { id: 'culture', label: '?? Local Culture & Souks' },
+  { id: 'shopping', label: '??? Bazaars & Shopping' },
+  { id: 'nightlife', label: '?? Nightlife & Lounges' }
 ];
 
 export function TripPlannerModal({ isOpen, onClose, onTripCreated, initialCity }) {
@@ -68,6 +68,27 @@ export function TripPlannerModal({ isOpen, onClose, onTripCreated, initialCity }
     user?.preferences?.pace_preference || 'balanced'
   );
   const [loading, setLoading] = useState(false);
+  const [loadingMessage, setLoadingMessage] = useState("Scoring POIs & Building Schedule...");
+
+  useEffect(() => {
+    let interval;
+    if (loading) {
+      const messages = [
+        "Searching spots...",
+        "Planning your trip...",
+        "Curating the best places...",
+        "You will like it...",
+        "Bear with us..."
+      ];
+      let i = 0;
+      setLoadingMessage(messages[0]);
+      interval = setInterval(() => {
+        i = (i + 1) % messages.length;
+        setLoadingMessage(messages[i]);
+      }, 2500);
+    }
+    return () => clearInterval(interval);
+  }, [loading]);
 
   // Update city currency metadata when destination changes
   useEffect(() => {
@@ -228,7 +249,7 @@ export function TripPlannerModal({ isOpen, onClose, onTripCreated, initialCity }
             gap: '12px'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <span style={{ fontSize: '1.6rem' }}>{selectedCityInfo.flag || '🌍'}</span>
+              <span style={{ fontSize: '1.6rem' }}>{selectedCityInfo.flag || '??'}</span>
               <div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 700 }}>
                   Destination Currency
@@ -424,7 +445,7 @@ export function TripPlannerModal({ isOpen, onClose, onTripCreated, initialCity }
           {loading ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <Compass size={22} style={{ animation: 'spin 1.8s linear infinite' }} />
-              <span>Scoring POIs & Building Schedule for {destination.split(',')[0]} ({selectedCityInfo.code})...</span>
+              <span>{loadingMessage}</span>
             </div>
           ) : (
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -438,3 +459,4 @@ export function TripPlannerModal({ isOpen, onClose, onTripCreated, initialCity }
     </Modal>
   );
 }
+
